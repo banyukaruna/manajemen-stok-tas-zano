@@ -1,5 +1,9 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
 [build.environment]
   NODE_VERSION = "22.18.0"
+  # Sharp's packaged binaries produced false positives for the runtime PIN.
+  SECRETS_SCAN_OMIT_PATHS = ".netlify/**/node_modules/@img/sharp-*/lib/@(libvips-cpp.so.*|sharp-*.node|sharp-*.wasm)"
 
 [build]
   command = "npm run build"
