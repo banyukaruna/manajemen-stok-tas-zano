@@ -1,8 +1,13 @@
 import { createHash, timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
 
+function getExpectedPin(): string | undefined {
+  const variableName: keyof NodeJS.ProcessEnv = "APP_ACCESS_PIN";
+  return process.env[variableName];
+}
+
 export async function POST(request: Request) {
-  const expectedPin = process.env.APP_ACCESS_PIN;
+  const expectedPin = getExpectedPin();
   if (!expectedPin) {
     return NextResponse.json(
       { valid: false, error: "PIN aplikasi belum dikonfigurasi di server." },
